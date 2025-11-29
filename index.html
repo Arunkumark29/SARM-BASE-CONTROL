@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>S-Arm Base Controller</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Your custom styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="flex flex-col justify-start items-center p-4 h-screen w-screen">
+
+    <!-- Header -->
+    <header class="w-full max-w-lg mx-auto flex justify-between items-center p-3 border-b-2 header-glow rounded-lg">
+        <h1 class="text-xl font-bold header-text-glow">BASE CONTROLLER</h1>
+        <div class="flex gap-2">
+            <button id="rotate-button" class="header-button">ROTATE</button>
+            <button id="back-button" class="header-button hidden">BACK</button>
+            <button id="bt-connect-button" class="header-button">CONNECT</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow w-full flex flex-col justify-center items-center">
+        <!-- Joystick -->
+        <div id="joystick-container">
+            <div id="joystick-base">
+                <div class="joystick-arrow arrow-up">▲</div>
+                <div class="joystick-arrow arrow-down">▼</div>
+                <div class="joystick-arrow arrow-left">◀</div>
+                <div class="joystick-arrow arrow-right">▶</div>
+                <div id="joystick-knob"></div>
+            </div>
+        </div>
+
+        <!-- Data Readout -->
+        <div id="xy-readout" class="flex gap-4 mt-8">
+            <div id="x-box" class="data-box">
+                X: <span id="x-value">0</span>
+            </div>
+            <div id="y-box" class="data-box">
+                Y: <span id="y-value">0</span>
+            </div>
+            <div id="angle-readout" class="data-box hidden">
+                Angle: <span id="angle-value">0</span>°
+            </div>
+        </div>
+    </main>
+
+    <!-- Joystick / BLE logic -->
+    <script src="script.js"></script>
+</body>
+</html>
